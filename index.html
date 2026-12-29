@@ -344,16 +344,17 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{
  const i=+c.dataset.i;if(c.classList.contains('flip')){c.classList.remove('flip');sFlip(i);return}c.classList.add('flip');sFlip(i);
  const r=c.getBoundingClientRect();setTimeout(()=>burst(r.left+r.width/2,r.top+r.height/2,40),350);
  opened.add(i);updLeft();
- if(opened.size===5)setTimeout(()=>{$('final').classList.add('on');sFinal();setTimeout(()=>cat.classList.add('up'),1500);burst(innerWidth/2,innerHeight*.4,140);
+ if(opened.size===5){setTimeout(callCat,1600)}
+ if(opened.size===5)setTimeout(()=>{$('final').classList.add('on');sFinal();burst(innerWidth/2,innerHeight*.4,140);
   $('left').innerHTML='Төмен қарашы, тағы бар<span class="arrow"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M10 12 L20 22 L30 12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 22 L20 32 L30 22" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg></span>';$('left').classList.add('pulse')},2200);
 }));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 
 /* ---------- flow ---------- */
-$('openBtn').addEventListener('click',()=>{sChime();cat.classList.remove('up');setTimeout(()=>{if(!done)cat.classList.add('up')},1800);$('intro').classList.add('hide');
+$('openBtn').addEventListener('click',()=>{sChime();$('intro').classList.add('hide');
  setTimeout(()=>{$('intro').style.display='none';$('giftScene').classList.add('on')},700)});
 let done=false;
-const cat=$('cat');setTimeout(()=>cat.classList.add('up'),2600);
+const cat=$('cat');
 function sCharge(){const a=actx();if(!a)return;const t=a.currentTime;
  [0,7].forEach(det=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(170+det,t);o.frequency.exponentialRampToValueAtTime(760+det,t+1.45);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+1.2);g.gain.linearRampToValueAtTime(0,t+1.5);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.55)});
@@ -395,6 +396,12 @@ function tickCount(){const el=$('count');const d=ny-new Date();
  const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;
  el.innerHTML='<div class="cl">2027 жылға дейін</div><div class="cv">'+[[D,'күн'],[H,'сағат'],[M,'минут'],[S,'секунд']].map(([v,l])=>'<div><b>'+v+'</b><span>'+l+'</span></div>').join('')+'</div>'}
 tickCount();setInterval(tickCount,1000);
+
+let callT;
+function callCat(){cat.classList.add('up');
+ const go=()=>{if(found.has('cat')){clearInterval(callT);return}cat.classList.remove('hop');void cat.offsetWidth;cat.classList.add('hop');
+  const r=cat.getBoundingClientRect();say('Псс, Гаури… мені басшы 🙃',0,r.top-62,innerWidth-r.right+10);clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('on'),3500)};
+ go();clearInterval(callT);callT=setInterval(go,6000)}
 /* ---------- easter eggs ---------- */
 const EGGS=['moon','cat','snow','candle','count'];let found=new Set();
 if(location.hash==='#reset'){try{localStorage.removeItem('geggs');localStorage.removeItem('gv');localStorage.removeItem('gl')}catch(e){}history.replaceState(null,'',location.pathname)}
