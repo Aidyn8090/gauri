@@ -405,7 +405,7 @@ function callCat(){cat.classList.add('up');
 /* ---------- easter eggs ---------- */
 const EGGS=['moon','cat','snow','candle','count'];let found=new Set();
 if(location.hash==='#reset'){try{localStorage.removeItem('geggs');localStorage.removeItem('gv');localStorage.removeItem('gl')}catch(e){}history.replaceState(null,'',location.pathname)}
-try{found=new Set(JSON.parse(localStorage.getItem('geggs')||'[]'))}catch(e){}
+try{localStorage.removeItem('geggs')}catch(e){}
 const pill=$('pill'),toast=$('toast');let toT;
 function popE(t,x,y){const p=document.createElement('div');p.className='pop';p.textContent=t;p.style.left=x+'px';p.style.top=y+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),1700)}
 function updPill(){const n=found.size;pill.textContent=n>=5?'🥚 5/5 табылды ✓':'🥚 '+n+'/5 табылды';pill.classList.toggle('full',n>=5)}
